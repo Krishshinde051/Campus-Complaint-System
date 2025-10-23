@@ -1,0 +1,21 @@
+#  Q.How that delete,update that is api's with id things are working from frontend 
+eg,delete ka hi liya hai
+ >Delete button calls onDelete(complaint._id) in ComplaintCard.
+
+ >onDelete triggers handleDelete(id) in Home.js.
+
+ >handleDelete sends DELETE request to backend with complaint _id.
+
+ >Backend deletes the complaint from the database.
+
+ >fetchComplaints() refreshes list and React re-renders UI without deleted complaint.
+
+# Q1.How the key={c._id} ka _id
+ mila so annswer is fetchomplaints call karne par saare complaints mile or humne usse state me store kar liye or har compaints kaa id,or sab info aa gaya state me so waha se _id mila
+
+# Q2.user ka data kaise state me store kiya ...id wali api use ki ya nhi
+ans:= Nhi,id api kaise use hoga complaints ki tarah sab to GET nhi kiya na so...
+and how user /current user data mila to authmiddleare me token ke basis pe decode hota hai then decode se user_id milti hai then use id se user ka pura data model se nikala or req.user=user aise kiya........middleware req me add on kar sakta hai so ye req.user controller me use hoga to check req.user hai ya nhi hoga user to hi user ka data res me denge 
+# router.get("/me", authMiddleware, getCurrentUser);
+# """"middleware me hi user hai ya nhi pata chal gaya to contoller kyu use kiya ..ans:= middleware res nhi send karta not good practice so isliye controller
+
